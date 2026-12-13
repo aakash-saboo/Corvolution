@@ -1,0 +1,170 @@
+Node_params:
+  n_euler_steps: 10
+  n_steps: 1
+  ode_solver: Euler
+biological_pe_params:
+  activation_ages:
+  - 26.0
+  - 31.0
+  - 35.0
+  frequencies:
+  - 9.5
+  - 30.0
+  - 70.0
+  num_hidden: 256
+  transition_width: 0.5
+brain_age_params:
+  checkpoint_path: /home/aak22/brain_age_regressor/CHECKPOINTS/checkpoints_pointnet_split_curvature_lr0.001_decay0.5_withflip/best.pt
+  config_path: /home/aak22/brain_age_regressor/configs/pointnet.yaml
+  enabled: true
+  loss_type: mse
+  start_epoch: 0
+dataset_args:
+  overfit_csv_suffix: ''
+  template_curvature_min_age: 28
+  template_curvature_root: /data1/dhcp_neonatal_surface_qiangs_pipeline/MSMsulc_dhcp40week/VPT_corticalAlterations/dHCP/templates/template_curvature_on_native_ico5
+  use_vertex_defects: false
+  use_vertex_normals: false
+diffusion_net_params:
+  dropout: true
+  hidden_channels: 256
+  in_channels: 3
+  level_index:
+  - 2
+  n_block: 4
+  out_channels: 256
+  with_gradient_features: true
+  with_gradient_rotations: true
+elastic_params:
+  k_bulk_init: 50.0
+  k_shear_init: 0.5
+  lr: 0.01
+  trainable: false
+gelu_node_params:
+  num_hidden: 256
+  num_hidden_layers: 5
+  time_film_hidden_dim: 128
+  use_time_conditioning: true
+  use_time_film: false
+growth_corrector_params:
+  corrector_type: isotropic
+  lr: 0.0001
+  max_anisotrophy: 0.3
+  num_hidden: 128
+  num_layers: 4
+  time_film_hidden_dim: 128
+  use_time_conditioning: true
+  use_time_film: true
+loss_weights:
+  F_loss: 0.0
+  TV_loss: 0.0
+  arap_global: 0.0
+  arap_local: 0.0
+  brain_age: 0.0
+  brain_age_loss_type: mse
+  brain_age_start_epoch: 0
+  chamfer: 10000
+  chamfer_curv_global: 0.0
+  chamfer_curv_local: 0.0
+  chamfer_global: 1000
+  chamfer_midpoint: 10000.0
+  conformal_energy: 0.0
+  curvature_weighted_chamfer: false
+  glass_skull: 100000.0
+  glass_skull_bounds:
+  - 0.38
+  - 0.97
+  - 0.7
+  growth_corrector: 1000.0
+  growth_corrector_lap: 100.0
+  growth_corrector_start_epoch: 0
+  hyperelasticity_loss: 10.0
+  hyperelasticity_reference: consecutive
+  jacobian: 0.0
+  kinetic_energy: 40.0
+  lap_global: 0
+  lap_local: 10.0
+  nc: 100.0
+  ncc: 1.0
+  ncc_deformed_target: 0.0
+  ncc_deformed_target_start_epoch: 0
+  ncc_global: 0.0
+  ncc_template_curvature: 0.0
+  normal_matching: 10.0
+  normal_matching_abs_cosine: false
+  normal_matching_end_epoch: -1
+  normal_matching_start_epoch: 1000
+  sdf_loss_input: 0.0
+  sdf_loss_target: 0.0
+  spectate_F_loss: true
+  use_conformal_scheduler: false
+  use_midpoint_chamfer: false
+  use_normal_matching: true
+  use_normal_matching_schedule: true
+  white_matter_tether: 1000000.0
+siren_params:
+  siren_f_om: 30
+  siren_h_om: 30
+  siren_last_layer_zero_init: true
+  siren_num_hidden_layers: 3
+  siren_outmost_layer_linear: true
+  siren_preactivation_film: false
+  siren_time_film_hidden_dim: 128
+  siren_use_output_tanh: false
+  siren_use_time_conditioning: true
+  siren_use_time_film: true
+train_args:
+  NODE: true
+  batch_size: 1
+  checkpoint_base: ./CHECKPOINTS_IO/MIX_agegap18/davood/no_growth_corrector/f_om30_h_om30/noageregressor/finetuneatepoch0/kinetic_energy40.0/
+  dataset_type: longitudinal
+  device: cuda:0
+  finetune_chamfer: true
+  hierarchical: false
+  load_weights: false
+  lr: 0.0001
+  num_epochs: 1800
+  optimizer: Adam
+  overfit: true
+  pe_frequencies:
+  - 1.0
+  - 2.0
+  - 4.0
+  - 8.0
+  - 16.0
+  - 32.0
+  - 48.0
+  - 64.0
+  - 96.0
+  - 128.0
+  pretrained_weights_path: /home/aak22/CortexDiffusion/CHECKPOINTS/siamesenet_node_template/blocks_4/nc10_lap10_chamfer10000_chamfer_global1000_ncc0.0_ncc_global0.0_arap_0.0_optimizer_Adam/checkpoint_best.pth
+  repeat_exp_index: 2
+  root: /data1/DiffusionNet_data_ico5_SDFs/diffusiondata/
+  train_growth_corrector: false
+  use_MSELoss: false
+  use_biological_pe: false
+  use_growth_corrector: false
+  use_positional_encoding: false
+  use_scheduler: true
+  use_siren: true
+  use_time_film: false
+  use_vertex_features: false
+  val_every: 10
+triplane_params:
+  c_dim: 256
+  padding: 0.1
+  plane_type:
+  - xz
+  - xy
+  - yz
+  reso_plane: 256
+  use_unet: true
+willmore_params:
+  k_stiffness: 0.05
+  mlp_lr: 0.0001
+  mlp_num_hidden: 128
+  mlp_num_hidden_layers: 3
+  mlp_time_film_hidden_dim: 128
+  use_vertex_areas: true
+  use_willmore: false
+  willmore_weight: 1.0

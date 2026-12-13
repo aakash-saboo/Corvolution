@@ -1,0 +1,208 @@
+# Training configuration for main_IO_onlyNODE.py
+# Edit this file, then run: python main_IO_onlyNODE.py
+# Override path: python main_IO_onlyNODE.py --config /path/to/other_config.yaml
+
+train_args:
+  hierarchical: false
+  batch_size: 1
+  device: cuda:0
+  num_epochs: 1500
+  val_every: 10
+  overfit: true
+  root: /data1/DiffusionNet_data_ico5_SDFs/diffusiondata/
+  # root: ./DATA_SAMPLES/
+  checkpoint_base: ./CHECKPOINTS_IO/fetaltemplate_newbasis_omega10/chamfer_nc_sched_gamlssgrowthmaps/spectral_loss1.0_5000bases_piecewisesched/kinetic_energy10.0/normal_matchingfromzeroepoch/only_absolute_from_500epochs/
+  # checkpoint_base: ./CHECKPOINTS_IO/ABLATION/no_spectral_loss_time_concat_w20
+  # checkpoint_base: ./CHECKPOINTS_IO/spectral_smoothed/nospectralloss_timeconcat/
+  NODE: true
+  optimizer: Adam
+  dataset_type: longitudinal
+  load_weights: false
+  pretrained_weights_path: /home/aak22/CortexDiffusion/CHECKPOINTS/siamesenet_node_template/blocks_4/nc10_lap10_chamfer10000_chamfer_global1000_ncc0.0_ncc_global0.0_arap_0.0_optimizer_Adam/checkpoint_best.pth
+  use_siren: true
+  lr: 0.0001
+  use_scheduler: true
+  use_MSELoss: false
+  # Dense point-sampled Chamfer. Used only when loss_weights.data_sim_metric is chamfer.
+  finetune_chamfer: true
+  repeat_exp_index: 1
+  use_growth_corrector: false
+  train_growth_corrector: false
+  use_vertex_features: False
+  use_positional_encoding: false
+  use_time_film: false  # deprecated; use gelu_node_params.use_time_film
+  pe_frequencies: [1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 48.0, 64.0, 96.0, 128.0]
+  use_biological_pe: false
+
+dataset_args:
+  use_vertex_normals: false
+  use_vertex_defects: false
+  overfit_csv_suffix: 'fetaltemplate_2'
+  template_curvature_root: /data1/dhcp_neonatal_surface_qiangs_pipeline/MSMsulc_dhcp40week/VPT_corticalAlterations/dHCP/templates/template_curvature_on_native_ico5
+  template_curvature_min_age: 28
+  # reference_band_power_path: ./SPECTRAL_LOSS/relative_band_array_template5000.npy
+  # absolute_band_power_path: ./SPECTRAL_LOSS/absolute_band_array_template5000.npy
+  reference_band_power_path: ./SPECTRAL_LOSS/relative_band_array_template5000_fetal_neonatal_combined_smoothed.npy
+  absolute_band_power_path: ./SPECTRAL_LOSS/absolute_band_array_template5000_fetal_neonatal_combined_smoothed.npy
+  mass_matrix_path: ./SPECTRAL_LOSS/template_eigenmodes_5000_new_neo40tofetal26_ico5centered_normalized/lap_b.npz
+  eigenvectors_path: ./SPECTRAL_LOSS/template_eigenmodes_5000_new_neo40tofetal26_ico5centered_normalized/eigVects.npy
+  eigenvalues_path: ./SPECTRAL_LOSS/template_eigenmodes_5000_new_neo40tofetal26_ico5centered_normalized/eigVal.npy
+
+loss_weights:
+  # Normal consistency. nc is the weight from the start; the schedule replaces
+  # it at each listed epoch and holds that value until the next one.
+  # Epochs match the training epoch counter (1-indexed); 0 means from the start.
+  nc: 10
+  nc_weight_schedule_epochs: [0, 300, 500, 800, 1000]
+  nc_weight_schedule_values: [10, 10, 10, 10, 10]
+  lap_global: 0
+  lap_local: 10.0
+  curvature_weighted_chamfer: false
+  # Similarity between the final intermediate surface and the target.
+  # data_sim_metric: chamfer | mesh_swd | all | point_mesh_face
+  # all computes chamfer and mesh_swd and adds them into data_sim.
+  # point_mesh_face is pytorch3d point_mesh_face_distance (standalone, not part of all).
+  data_sim: 10000
+  data_sim_metric: chamfer
+  # point_mesh_face options (used only when data_sim_metric is point_mesh_face).
+  # data_sim_pmf_n_samples: null uses mesh vertices as the points; an int samples that many surface points.
+  # data_sim_pmf_symmetric: also evaluate (target mesh, predicted points) and average both directions.
+  # data_sim_pmf_min_triangle_area: pytorch3d skips faces smaller than this (its default 5e-3 is far too large for these mesh units).
+  data_sim_pmf_n_samples: null
+  data_sim_pmf_symmetric: true
+  data_sim_pmf_min_triangle_area: 1.0e-12
+  # mesh_swd options (mesh_swd_loss); used when data_sim_metric is mesh_swd or all.
+  # data_sim_mode: varifold | sample. data_sim_n_samples is used only for sample.
+  data_sim_n_proj: 100
+  data_sim_p: 2
+  data_sim_mode: varifold
+  chamfer_global: 1000
+  use_midpoint_chamfer: false
+  chamfer_midpoint: 10000.0
+  chamfer_curv_global: 0.0
+  chamfer_curv_local: 0.0
+  ncc: 2.0
+  ncc_global: 0.0
+  arap_global: 0.0
+  arap_local: 0.0
+  sdf_loss_input: 0.0
+  sdf_loss_target: 0.0
+  jacobian: 0.0
+  conformal_energy: 0.0
+  use_conformal_scheduler: false
+  TV_loss: 0.0
+  hyperelasticity_loss: 10.0
+  hyperelasticity_reference: consecutive
+  ncc_deformed_target: 0.0
+  ncc_deformed_target_start_epoch: 0
+  ncc_template_curvature: 0.0
+  F_loss: 0.0
+  spectate_F_loss: true
+  use_normal_matching: true
+  normal_matching: 10.0
+  normal_matching_abs_cosine: false
+  use_normal_matching_schedule: true
+  normal_matching_start_epoch: 0
+  normal_matching_end_epoch: -1
+  growth_corrector: 1000
+  growth_corrector_lap: 1
+  growth_corrector_start_epoch: 1000
+  growth_corrector_end_epoch: -1
+  glass_skull: 00000.0
+  glass_skull_bounds: [0.38, 0.97, 0.70]
+  white_matter_tether: 0000000.0
+  kinetic_energy: 10.0
+  brain_age: 0.0
+  brain_age_start_epoch: 0
+  brain_age_loss_type: mse
+  spectral_loss_relative: 0.0
+  # Absolute spectral weight: spectral_loss_absolute is used until the first
+  # scheduled epoch, then LambdaLR steps to the matching value at each listed epoch.
+  spectral_loss_absolute: 0.0
+  # spectral_loss_weight_schedule_epochs: [500, 600, 800, 1200, 1300, 1400]
+  spectral_loss_weight_schedule_epochs: [5000, 5000, 5000, 5000, 5000, 5000]
+  spectral_loss_weight_schedule_values: [0.00005, 0.00009, 0.0002, 0.0003, 0.0004, 0.0005]
+  spectral_loss_start_epoch: 5000
+  spectral_loss_end_epoch: -1
+  # If true, spectral-loss grads update only the time-FiLM MLP (not SIREN / GELU weights).
+  spectral_loss_film_only: false
+
+brain_age_params:
+  enabled: true
+  config_path: /home/aak22/brain_age_regressor/configs/pointnet.yaml
+  checkpoint_path: /home/aak22/brain_age_regressor/CHECKPOINTS/checkpoints_pointnet_split_curvature_lr0.001_decay0.5_withflip/best.pt
+  loss_type: mse
+  start_epoch: 0
+
+elastic_params:
+  trainable: false
+  k_bulk_init: 50.0
+  k_shear_init: 0.5
+  lr: 0.01
+
+diffusion_net_params:
+  in_channels: 3
+  out_channels: 256
+  hidden_channels: 256
+  n_block: 4
+  dropout: true
+  with_gradient_features: true
+  with_gradient_rotations: true
+  level_index: [2]
+
+Node_params:
+  n_steps: 1
+  ode_solver: Euler
+  n_euler_steps: 10
+
+gelu_node_params:
+  num_hidden: 256
+  num_hidden_layers: 5
+  use_time_conditioning: true
+  use_time_film: false
+  time_film_hidden_dim: 128
+
+biological_pe_params:
+  frequencies: [9.5, 30.0, 70.0]
+  activation_ages: [26.0, 31.0, 35.0]
+  transition_width: 0.5
+  num_hidden: 256
+
+growth_corrector_params:
+  corrector_type: isotropic
+  max_anisotrophy: 0.3
+  num_hidden: 128
+  num_layers: 4
+  lr: 0.00001
+  use_time_conditioning: true
+  use_time_film: true
+  time_film_hidden_dim: 128
+
+willmore_params:
+  use_willmore: false
+  willmore_weight: 1.0
+  k_stiffness: 0.05
+  use_vertex_areas: true
+  mlp_num_hidden: 128
+  mlp_num_hidden_layers: 3
+  mlp_time_film_hidden_dim: 128
+  mlp_lr: 0.0001
+
+triplane_params:
+  reso_plane: 256
+  c_dim: 256
+  padding: 0.1
+  plane_type: [xz, xy, yz]
+  use_unet: true
+
+siren_params:
+  siren_f_om: 20
+  siren_h_om: 20
+  siren_num_hidden_layers: 3
+  siren_last_layer_zero_init: true
+  siren_use_output_tanh: false
+  siren_outmost_layer_linear: true
+  siren_use_time_conditioning: true
+  siren_use_time_film: true
+  siren_time_film_hidden_dim: 128
+  siren_preactivation_film: false

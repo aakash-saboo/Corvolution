@@ -1,0 +1,2 @@
+ids,labels,subject_id_source,subject_id_target,input_ages,target_ages
+sub-CC00227XX13_ses-76601_ico5_mnialigned_left_white.pt,sub-CC00227XX13_ses-92100_ico5_mnialigned_left_white.pt,sub-CC00227XX13_ses-76601,sub-CC00227XX13_ses-92100,31,41

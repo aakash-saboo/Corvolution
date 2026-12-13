@@ -1,0 +1,2 @@
+ids,labels,midpoint,subject_id_source,subject_id_target,subject_id_midpoint,input_ages,target_ages,midpoint_ages
+sub-CC00718XX17_ses-210400_ico5_mnialigned_left_white.pt,sub-CC00152AN04_ses-65700_ico5_mnialigned_left_white.pt,sub-CC00152AN04_ses-49200_ico5_mnialigned_left_white.pt,sub-CC00718XX17_ses-210400,sub-CC00152AN04_ses-65700,sub-CC00152AN04_ses-49200,26,44,35
